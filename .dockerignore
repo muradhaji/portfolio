@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.husky
+.env*
+node_modules
+build
+coverage
+docs
+specs
