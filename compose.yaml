@@ -1,0 +1,32 @@
+name: portfolio
+
+services:
+  web:
+    build: .
+    image: portfolio:latest
+    restart: unless-stopped
+    ports:
+      # Only the VM itself can connect until BIND_ADDRESS is set in .env
+      - '${BIND_ADDRESS:-127.0.0.1}:8081:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '-q',
+          '-O',
+          '/dev/null',
+          'http://127.0.0.1:8080/healthz',
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
